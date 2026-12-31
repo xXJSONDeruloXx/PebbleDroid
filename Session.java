@@ -36,7 +36,6 @@ final class Session {
         pb.environment().put("TZ_OFFSET_SEC",Integer.toString(offset));
         process = pb.directory(home).redirectOutput(new File("/dev/null"))
             .redirectError(new File(home,"engine.log")).start();
-        
         new Thread(() -> {
             try {
                 control = connect("qmp");
